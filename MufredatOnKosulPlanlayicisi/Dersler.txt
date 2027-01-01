@@ -1,0 +1,12 @@
+﻿Matematik I:
+Bilgisayar Programlama I:
+Lineer Cebir:
+Matematik II: Matematik I
+Bilgisayar Programlama II: Bilgisayar Programlama I
+Veri Yapıları ve Algoritma Analizi: Bilgisayar Programlama II
+Diferansiyel Denklemler: Matematik II, Lineer Cebir
+Nesneye Yönelik Programlama: Bilgisayar Programlama II
+Ayrık Matematik: Matematik I
+İşletim Sistemleri: Veri Yapıları ve Algoritma Analizi
+Veritabanı Yönetim Sistemleri: Veri Yapıları ve Algoritma Analizi
+Web Tabanlı Programlama: Nesneye Yönelik Programlama, Veritabanı Yönetim Sistemleri
