@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFS ile ders sıralama</title>
+<style>
+body{margin:0;padding:16px;background:#fff;color:#1d3047;font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:auto}
+h1{font-size:22px}
+button{font:inherit;padding:8px 14px;margin:0 6px 6px 0;border:1px solid #1d3047;border-radius:6px;background:#fff;color:#1d3047;cursor:pointer}
+svg{width:100%;height:auto}
+rect{fill:#eef2f7;stroke:#1d3047;transition:fill .3s}
+.gri rect{fill:#ffd54a}.siyah rect{fill:#7fd48a}.hata rect{fill:#ff7b72}
+text{font-size:13px;text-anchor:middle;fill:#1d3047}
+line{stroke:#1d3047;stroke-width:1.5}
+#mesaj{min-height:24px;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Dersler hangi sırayla alınır?</h1>
+<p>Sarı: inceleniyor. Yeşil: bitti. Kırmızı: döngü.</p>
+<button id="oynat">Oynat</button><button id="dongu">Döngülü dene</button>
+<p id="mesaj" aria-live="polite">Başlamak için Oynat’a bas.</p>
+<svg id="s" viewBox="0 0 680 450"><defs><marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d3047"/></marker></defs></svg>
+<p id="sira"></p>
+<script>
+// Sıra, dersler.txt dosyasındaki sırayla aynı
+const N={m1:[170,46,'Matematik I'],p1:[505,46,'Programlama I'],lc:[85,226,'Lineer Cebir'],m2:[255,136,'Matematik II'],p2:[505,136,'Programlama II'],vy:[420,226,'Veri Yapıları'],df:[255,226,'Diferansiyel D.'],oo:[590,226,'Nesneye Yön. P.'],ay:[85,136,'Ayrık Matematik'],is:[255,316,'İşletim Sist.'],vt:[420,316,'Veritabanı Y.S.'],wb:[590,406,'Web Tab. P.']};
+const E=[['m1','m2'],['m1','ay'],['p1','p2'],['lc','df'],['m2','df'],['p2','vy'],['p2','oo'],['vy','is'],['vy','vt'],['oo','wb'],['vt','wb']];
+const s=document.getElementById('s'),mesaj=document.getElementById('mesaj'),sira=document.getElementById('sira');
+let zaman=null,donguVar=false;
+function el(ad,o,ust){const e=document.createElementNS('http://www.w3.org/2000/svg',ad);for(const k in o)e.setAttribute(k,o[k]);ust.appendChild(e);return e}
+const G={};
+for(const [a,b] of E){const [x1,y1]=N[a],[x2,y2]=N[b];const yan=y1===y2;
+ el('line',{x1:yan?x1+66:x1,y1:yan?y1:y1+24,x2:yan?x2-66:x2,y2:yan?y2:y2-24,'marker-end':'url(#ok)'},s)}
+for(const k in N){const [x,y,ad]=N[k];G[k]=el('g',{},s);el('rect',{x:x-66,y:y-24,width:132,height:48,rx:8},G[k]);el('text',{x:x,y:y+5},G[k]).textContent=ad}
+
+function adimlar(){
+ const oklar=donguVar?E.concat([['vy','p1']]):E,durum={},liste=[],bitti=[];
+ function dfs(d){
+  durum[d]=1;liste.push([d,'gri','İnceleniyor: '+N[d][2],[...bitti]]);
+  for(const [a,b] of oklar){ if(a!==d)continue;
+   if(durum[b]===1){liste.push([b,'hata','Döngü bulundu: '+N[b][2]+' dersine geri dönüldü.',[]]);return false}
+   if(!durum[b]&&!dfs(b))return false}
+  durum[d]=2;bitti.unshift(N[d][2]);liste.push([d,'siyah','Bitti: '+N[d][2],[...bitti]]);return true}
+ for(const k in N) if(!durum[k]&&!dfs(k)) return liste;
+ liste.push([null,'','Tamamlandı. Alınma sırası aşağıda.',[...bitti]]);return liste}
+
+function oynat(){
+ clearInterval(zaman);for(const k in G)G[k].setAttribute('class','');sira.textContent='';
+ const a=adimlar();let i=0;
+ zaman=setInterval(()=>{const [d,sinif,m,b]=a[i];if(d)G[d].setAttribute('class',sinif);mesaj.textContent=m;
+  sira.textContent=b.map((x,n)=>(n+1)+'. '+x).join('   ');
+  if(++i>=a.length)clearInterval(zaman)},700)}
+document.getElementById('oynat').onclick=()=>{donguVar=false;oynat()};
+document.getElementById('dongu').onclick=()=>{donguVar=true;oynat()};
+</script>
+</body>
+</html>
