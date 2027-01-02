@@ -23,7 +23,9 @@ namespace MufredatOnKosulPlanlayisi
 
         static void Plan()
         {
-            var graf = Oku(File.ReadAllLines("dersler.txt", Encoding.UTF8));
+            string[] satirlar = File.ReadAllLines("dersler.txt", Encoding.UTF8);
+            Array.Reverse(satirlar);
+            var graf = Oku(satirlar);
             var sira = Sirala(graf);
 
             if (sira == null)
