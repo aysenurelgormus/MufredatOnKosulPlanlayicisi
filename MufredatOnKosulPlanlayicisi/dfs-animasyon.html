@@ -24,9 +24,9 @@ line{stroke:#1d3047;stroke-width:1.5}
 <svg id="s" viewBox="0 0 680 450"><defs><marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d3047"/></marker></defs></svg>
 <p id="sira"></p>
 <script>
-// Sıra, dersler.txt dosyasındaki sırayla aynı
+// Gezinti, programdaki gibi dersler.txt'nin ters sırasıyla
 const N={m1:[170,46,'Matematik I'],p1:[505,46,'Programlama I'],lc:[85,226,'Lineer Cebir'],m2:[255,136,'Matematik II'],p2:[505,136,'Programlama II'],vy:[420,226,'Veri Yapıları'],df:[255,226,'Diferansiyel D.'],oo:[590,226,'Nesneye Yön. P.'],ay:[85,136,'Ayrık Matematik'],is:[255,316,'İşletim Sist.'],vt:[420,316,'Veritabanı Y.S.'],wb:[590,406,'Web Tab. P.']};
-const E=[['m1','m2'],['m1','ay'],['p1','p2'],['lc','df'],['m2','df'],['p2','vy'],['p2','oo'],['vy','is'],['vy','vt'],['oo','wb'],['vt','wb']];
+const E=[['m1','ay'],['m1','m2'],['p1','p2'],['lc','df'],['m2','df'],['p2','oo'],['p2','vy'],['vy','vt'],['vy','is'],['oo','wb'],['vt','wb']];
 const s=document.getElementById('s'),mesaj=document.getElementById('mesaj'),sira=document.getElementById('sira');
 let zaman=null,donguVar=false;
 function el(ad,o,ust){const e=document.createElementNS('http://www.w3.org/2000/svg',ad);for(const k in o)e.setAttribute(k,o[k]);ust.appendChild(e);return e}
@@ -43,7 +43,7 @@ function adimlar(){
    if(durum[b]===1){liste.push([b,'hata','Döngü bulundu: '+N[b][2]+' dersine geri dönüldü.',[]]);return false}
    if(!durum[b]&&!dfs(b))return false}
   durum[d]=2;bitti.unshift(N[d][2]);liste.push([d,'siyah','Bitti: '+N[d][2],[...bitti]]);return true}
- for(const k in N) if(!durum[k]&&!dfs(k)) return liste;
+ for(const k of ['wb','vt','is','ay','oo','df','vy','p2','m2','lc','p1','m1']) if(!durum[k]&&!dfs(k)) return liste;
  liste.push([null,'','Tamamlandı. Alınma sırası aşağıda.',[...bitti]]);return liste}
 
 function oynat(){
